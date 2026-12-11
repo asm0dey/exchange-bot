@@ -1,16 +1,16 @@
 {
   "name": "exchange-miniapp",
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
-    "@tailwindcss/vite": "4.3.3",
-    "@types/bun": "1.4.2",
+    "@playwright/test": "1.65.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "1.4.5",
     "@typescript/native": "npm:typescript@7.0.2",
-    "daisyui": "5.7.46",
-    "svelte-check": "4.7.6",
-    "tailwindcss": "4.3.3",
+    "daisyui": "5.8.3",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.3.1"
+    "vite": "8.4.1"
   },
   "private": true,
   "scripts": {
@@ -22,7 +22,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@lucide/svelte": "1.48.0",
-    "svelte": "5.57.1"
+    "@lucide/svelte": "1.88.0",
+    "svelte": "5.60.2"
   }
 }
