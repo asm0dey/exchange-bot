@@ -92,13 +92,13 @@ private suspend fun respond(
                 // but the presser still gets `refuse`'s own text, not just a dismissed
                 // spinner.
                 queryId?.let {
-                    answerCallbackQuery(it).options { text = result.text }.send(user.id, bot)
+                    answerCallbackQuery(it).options { text = result.text }.send(bot)
                 }
                 return
             }
             // Dismisses the client's loading spinner without a popup — the outcome is
             // announced to the whole group below, since it may affect the other side too.
-            queryId?.let { answerCallbackQuery(it).send(user.id, bot) }
+            queryId?.let { answerCallbackQuery(it).send(bot) }
             // HTML: the text may carry a `mention(...)` link/@name built by LifecycleService.
             val reply = message { result.text }.options { parseMode = ParseMode.HTML }
             if (undoable) {
@@ -114,7 +114,7 @@ private suspend fun respond(
             result.notify?.let { sendNotice(it, bot) }
         }
         is ActionResult.Asked -> {
-            queryId?.let { answerCallbackQuery(it).options { text = result.text }.send(user.id, bot) }
+            queryId?.let { answerCallbackQuery(it).options { text = result.text }.send(bot) }
             sendAsk(result, bot)
         }
         is ActionResult.Denied, is ActionResult.Gone -> {
@@ -122,11 +122,11 @@ private suspend fun respond(
             // clears the presser's spinner on a malformed/forged payload, instead of the
             // stack trace + stuck spinner a `parameters["x"]!!` crash would have left.
             queryId?.let {
-                answerCallbackQuery(it).options { text = result.text; showAlert = true }.send(user.id, bot)
+                answerCallbackQuery(it).options { text = result.text; showAlert = true }.send(bot)
             }
         }
         is ActionResult.Choose -> {
-            queryId?.let { answerCallbackQuery(it).send(user.id, bot) }
+            queryId?.let { answerCallbackQuery(it).send(bot) }
             sendChoice(update.getChat().id, result, bot)
         }
     }
@@ -309,6 +309,6 @@ private suspend fun restateInChat(
  */
 private suspend fun ackCallback(update: ProcessedUpdate, bot: TelegramBot, alert: String) {
     (update as? CallbackQueryUpdate)?.callbackQuery?.id?.let {
-        answerCallbackQuery(it).options { text = alert; showAlert = true }.send(update.getUser().id, bot)
+        answerCallbackQuery(it).options { text = alert; showAlert = true }.send(bot)
     }
 }
