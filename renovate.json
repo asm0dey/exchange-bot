@@ -20,6 +20,13 @@
         "bump"
       ],
       "groupName": "all non-major dependencies"
+    },
+    {
+      "description": "svelte-check needs TypeScript 6 as `typescript` alongside TypeScript 7 as `@typescript/native` (used via --tsgo). Keep `typescript` on 6 until svelte-check drops that requirement.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
     }
   ],
   "customManagers": [

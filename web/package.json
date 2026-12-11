@@ -5,16 +5,17 @@
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.4.5",
+    "@typescript/native": "npm:typescript@7.0.2",
     "daisyui": "5.8.3",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "vite": "8.4.1"
   },
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "svelte-check && vite build",
+    "build": "svelte-check --tsgo && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "bun test src",
     "e2e": "playwright install chromium && playwright test"
