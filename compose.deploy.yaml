@@ -9,7 +9,7 @@
 # and a rollback is editing one digit.
 services:
   bot:
-    image: ghcr.io/asm0dey/exchange-bot:9@sha256:d657a310659055c619d083120c8a4bbb533cd873322c7770b406ede0aeac682d
+    image: ghcr.io/asm0dey/exchange-bot:10@sha256:675eca9f5f9e27ae9b60bf4b46abe7f4744919113e3cc5e5f9647ff21307be80
     restart: unless-stopped
     env_file: .env
     # .env carries DB_PATH=./data/exchange (a relative path that only lands in the
